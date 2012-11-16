@@ -10,7 +10,7 @@ The inconvenience is that the spreadsheet user interface is not ideal for analyt
 
 Third party backend have been developed, offer rich user interfaces with free plans. There really are nice solutions... but, they are not open source, not independent, and can't be self hosted.
 
-Acralyzer is the project lead by ACRA's creator, Kevin Gaudin, to define and implement a backend with these constraints:
+Acralyzer is the project lead by ACRA's creator, [Kevin Gaudin](https://plus.google.com/105599514712357912650), to define and implement a backend with these constraints:
 - free and open source
 - self hostable to keep your crash data private
 - secure
