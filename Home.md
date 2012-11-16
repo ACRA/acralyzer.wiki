@@ -1,6 +1,6 @@
 ## Specifying Acralyzer
 
-Acralyzer is a project for offering a free, independent, open source backend for [ACRA](http://acra.ch) reports.
+Acralyzer is a project aiming at offering a free, independent, open source backend for [ACRA](http://acra.ch) reports.
 
 [ACRA](http://acra.ch) is a lightweight open source library enabling Android applications to send detailed crash repors to a Google Docs spreadsheet... or other backends with the help of provided generic senders or custom made ones.
 
