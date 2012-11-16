@@ -6,7 +6,7 @@ Acralyzer is a project for offering a free, independent, open source backend for
 
 Lots of android developer start with ACRA and the Google Doc spreadsheet because the solution is free, reliable, and does not require any technical knowledge to setup.
 
-The inconvenience is that the spreadsheet user interface is not ideal for analyze needs and tends to become slow as hell when thousands of reports are stored.
+The inconvenience is that the spreadsheet user interface is not ideal for analytics needs and tends to become slow as hell when thousands of reports are stored.
 
 Third party backend have been developed, offer rich user interfaces with free plans. There really are nice solutions... but, they are not open source, not independent, and can't be self hosted.
 
