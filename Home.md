@@ -1,3 +1,4 @@
+## Specifying Acralyzer
 
 Acralyzer is a project for offering a free, independent, open source backend for [ACRA](http://acra.ch) reports.
 
@@ -18,3 +19,4 @@ Acralyzer is the project lead by ACRA's creator, [Kevin Gaudin](https://plus.goo
 - provide feature to sort, filter and visualize reports and stats
 
 This Wiki is proposed to the ACRA users community as a place to define and prioritize the features that should be implemented in this backend.
+
