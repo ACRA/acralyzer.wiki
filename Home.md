@@ -1,4 +1,3 @@
-# Specifying Acralyzer
 
 Acralyzer is a project for offering a free, independent, open source backend for [ACRA](http://acra.ch) reports.
 
