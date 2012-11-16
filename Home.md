@@ -10,8 +10,6 @@ The inconvenience is that the spreadsheet user interface is not ideal for analyt
 
 Third party backend have been developed, offer rich user interfaces with free plans. There really are nice solutions... but, they are not open source, not independent, and can't be self hosted.
 
-
-
 Acralyzer is the project lead by ACRA's creator, [Kevin Gaudin](https://plus.google.com/105599514712357912650), to define and implement a backend with these constraints:
 - free and open source
 - self hostable to keep your crash data private
@@ -22,3 +20,4 @@ Acralyzer is the project lead by ACRA's creator, [Kevin Gaudin](https://plus.goo
 
 This Wiki is proposed to the ACRA users community as a place to define and prioritize the features that should be implemented in this backend. It is open to your contributions to help create the app that fits your needs.
 
+As a starter, let's define the first set of features that an early version of Acralyzer should provide. This would be the list of feature that would let you get rid of the GoogleDoc spreadsheet without losing any convenience in your daily work to enhance YOUR android app.
