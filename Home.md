@@ -28,7 +28,7 @@ As a starter, let's define the first set of features that an early version of Ac
 
 ## Proposed architecture
 
-After examining various technological options, here is a first architecture proposal
+After examining various technical options, here is a first architecture proposal
 
 ### Storage engine: CouchDB
 
@@ -53,6 +53,10 @@ Thanks to the full regular HTTP API, the CouchDB code footprint is very low. We 
 
 As CouchDB is serving both data and webapp... there are no same domain policy issues with browsers, there are no need for a server side bridge between the webapp and the data repository.
 
+Server-side code only consists of:
+- a set of Map/Reduce javascript functions (most of them are REALLY simple)
+- a validation function executed on each report creation to check authentication and normalize some data
+
 ### WebApp: AngularJS + d3js
 
 [AngularJS](http://angularjs.org) is a trendy JavaScript framework developed by Googlers with a really interesting design. It aims at extending HTML to make it the dynamic application templating language it should have been.
@@ -60,3 +64,12 @@ As CouchDB is serving both data and webapp... there are no same domain policy is
 Its 2-way data binding and extensibility are the 2 main features leading to its selection.
 
 [D3.js](http://d3js.org/) (Data-Driven Documents) is JavaScript library designed to manipulate and visualize data sets. Each crash report contain lots of data and the aggregation of stats about all crash reports for an application can give a great insight of the evolution of your application quality. Visualizing both data about single reports and global stats could be helped by D3.js.
+
+### Wrapping it up
+
+With this architecture, we can build a tool which:
+* can be hosted anywhere, including some CouchDB dedicated hosting services like IrisCouch or Cloudant which have free plans depending on your usage (API calls and data storage volume).
+* can be hosted anywhere, including your own servers if having full control of your data and service is important to you.
+* depends on a single server component, CouchDB, which is an Apache Software Foundation project, open sourced, documented, efficient and reliable.
+* is simple to deploy, with the help of couchapp tools like [Erica](https://github.com/benoitc/erica).
+* offers a frontend built with standard HTML+JS components, using cutting-edge framework and visualization libraries.
