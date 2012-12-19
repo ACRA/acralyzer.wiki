@@ -73,3 +73,13 @@ With this architecture, we can build a tool which:
 * depends on a single server component, CouchDB, which is an Apache Software Foundation project, open sourced, documented, efficient and reliable.
 * is simple to deploy, with the help of couchapp tools like [Erica](https://github.com/benoitc/erica).
 * offers a frontend built with standard HTML+JS components, using cutting-edge framework and visualization libraries.
+
+## Video demo
+
+You can [watch here a screencast of an early development version](http://youtu.be/fD4YPSndf08) with the following features:
+- hosted on iriscouch free plan
+- user authentication
+- timeline graph with dynamic granularity change
+- pie chart with android version shares or android sdk version shares or application version shares... 
+- list of 10 latest reports
+- display full details of selected reports
