@@ -24,7 +24,7 @@ Acralyzer is the project started by ACRA's creator, [Kevin Gaudin](https://plus.
 
 This Wiki is proposed to the ACRA users community as a place to define and prioritize the features that should be implemented in this backend. It is open to your contributions to help create the app that fits your needs.
 
-As a starter, let's define the first set of features that an early version of Acralyzer should provide. This would be the list of feature that would let you get rid of the GoogleDoc spreadsheet without losing any convenience in your daily work to enhance YOUR android app.
+As a starter, let's define the first set of features that an early version of Acralyzer should provide. This would be the list of feature that would let you get rid of the GoogleDoc spreadsheet without losing any convenience in your daily work to enhance YOUR android app. Please create feature requests in the issue tracker for each idea.
 
 ## Proposed architecture
 
