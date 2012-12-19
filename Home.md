@@ -20,7 +20,7 @@ Acralyzer is the project started by ACRA's creator, [Kevin Gaudin](https://plus.
 - secure
 - simple to install and deploy
 - scalable (should be able to handle very large numbers of reports)
-- provide feature to sort, filter and visualize reports and stats
+- provide features to sort, search, filter and visualize reports and stats
 
 This Wiki is proposed to the ACRA users community as a place to define and prioritize the features that should be implemented in this backend. It is open to your contributions to help create the app that fits your needs.
 
