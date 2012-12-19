@@ -30,7 +30,7 @@ As a starter, let's define the first set of features that an early version of Ac
 
 After examining various technological options, here is a first architecture proposal
 
-### CouchDB
+### Storage engine: CouchDB
 
 ACRA reports contain lots of data. Most of them are key/value pairs, and the structure of a report can vary from one app developer to another. Given this nature, it looks obvious that a NoSQL storage engine could be the best fit for our needs.
 
@@ -39,8 +39,24 @@ _that uses JSON for documents,_
 _JavaScript for MapReduce queries,_
 _and regular HTTP for an API_
 
-
-The selection of CouchDB as the storage engine is based on:
+Among many NoSQL solutions, the selection of CouchDB as the storage engine is based on:
 * its native HTTP RESTFull API: storing data (a report) in CouchDB is as simple as sending an HTTP PUT request with a JSON body
 * its scalable nature: CouchDB is designed to handle many concurrent requests and can easily be deployed on clustered servers
-* its [opened source](https://git-wip-us.apache.org/repos/asf?p=couchdb.git) and Apache Software License + Apache Software Fundation support. 
+* its [opened source](https://git-wip-us.apache.org/repos/asf?p=couchdb.git) and Apache Software License. This means that there is no ties with a single (cloud) hosting service. You can deploy it on your own server(s) if you want to control your data.
+* its ability to serve apps (CouchApps, see below)
+
+### Application server... CouchDB (CouchApp)
+
+CouchDB is able to store and serve static files, enabling the creation of html + JavaScript web applications called [CouchApps](http://couchapp.org/page/index).
+
+Thanks to the full regular HTTP API, the CouchDB code footprint is very low. We can code a webapp retrieving data with simple ajax GET requests, moving to a different storage engine would only require to modify the URLs of these requests and the users management code.
+
+As CouchDB is serving both data and webapp... there are no same domain policy issues with browsers, there are no need for a server side bridge between the webapp and the data repository.
+
+### WebApp: AngularJS + d3js
+
+[AngularJS](http://angularjs.org) is a trendy JavaScript framework developed by Googlers with a really interesting design. It aims at extending HTML to make it the dynamic application templating language it should have been.
+
+Its 2-way data binding and extensibility are the 2 main features leading to its selection.
+
+[D3.js](http://d3js.org/) (Data-Driven Documents) is JavaScript library designed to manipulate and visualize data sets. Each crash report contain lots of data and the aggregation of stats about all crash reports for an application can give a great insight of the evolution of your application quality. Visualizing both data about single reports and global stats could be helped by D3.js.
