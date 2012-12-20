@@ -73,6 +73,7 @@ With this architecture, we can build a tool which:
 * depends on a single server component, CouchDB, which is an Apache Software Foundation project, open sourced, documented, efficient and reliable.
 * is simple to deploy, with the help of couchapp tools like [Erica](https://github.com/benoitc/erica).
 * offers a frontend built with standard HTML+JS components, using cutting-edge framework and visualization libraries.
+* is not subject to any vendor locking.
 
 ## Video demo
 
