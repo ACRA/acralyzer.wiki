@@ -8,7 +8,7 @@ Lots of android developer start with ACRA and the default Google Doc spreadsheet
 
 The inconvenience is that the spreadsheet user interface is not ideal for analytics needs and tends to become slow as hell when thousands of reports are stored. Moreover, when a spreadsheet reaches its limit (a bit more than 11000 reports), it can't be opened anymore.
 
-*In addition, Google teams are now asking ACRA users to stop using Google Forms for automatic crash reporting.*
+*In addition, Google teams are now asking ACRA users to stop using Google Forms for automatic crash reporting. Not only because it is a hack, but also because a new 'refreshed' version of Google Forms has been launched and ACRA won't be able to post reports on these forms anymore.*
 
 Third party backend have been developed, offer rich user interfaces with free plans. There really are nice solutions... but, they are not open source, not independent, and can't be self hosted.
 
