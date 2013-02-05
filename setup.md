@@ -27,9 +27,9 @@ CouchDB is all you need to have Acralyzer running. No server-side PHP/Java/Ruby/
 
 Create a directory on your filesystem where you want to store these 2 projects. In this directory, execute the commands:
 
-`git clone http://github.com/ACRA/acra-storage`
+`$git clone http://github.com/ACRA/acra-storage`
 
-`git clone http://github.com/ACRA/acralyzer`
+`$git clone http://github.com/ACRA/acralyzer`
 
 This creates to directories `acra-storage` and `acralyzer` with each project's contents.
 
@@ -37,21 +37,29 @@ This creates to directories `acra-storage` and `acralyzer` with each project's c
 
 Deploy the first couchapp using the following command lines:
 
-`$ cd acra-storage
-$ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acra-storage`
+```shell
+$ cd acra-storage
+$ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acra-storage
+```
 
 ## Deploy acralyzer
 
 Deploy the second couchapp using the following command lines:
 
-`$ cd ../acralyzer
-$ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acralyzer`
+```shell
+$ cd ../acralyzer
+$ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acralyzer
+```
 
 Replace all the [parameters] with the values for your couchdb instance.
 
 As a result, a message should be displayed guiding you to the home page of your acralyzer instance.
 
-`2013-02-05 23:44:15 [INFO] Visit your CouchApp here:
-http://your.couchdb.host/acralyzer/_design/acralyzer/index.html`
+
+
+```shell
+2013-02-05 23:44:15 [INFO] Visit your CouchApp here:
+http://your.couchdb.host/acralyzer/_design/acralyzer/index.html
+```
 
 You can already visit this link and see an empty dashboard layout.
