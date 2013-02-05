@@ -67,3 +67,19 @@ http://your.couchdb.host/acralyzer/_design/acralyzer/index.html
 ```
 
 You can already visit this link and see an empty dashboard layout.
+
+## Create a 'reporter' user
+
+The acra-storage database is configured to let only identified users insert data (reports).
+You need to create such a new user in your couchdb database and give him the role 'reporter'.
+
+### CouchDB 1.2 and later (including IrisCouch)
+
+Use `curl` (Windows users can get it [here](http://curl.haxx.se/dlwiz/?type=bin&os=Win32&flav=-&ver=2000%2FXP) to create a new user:
+
+```shell
+curl -X PUT http://[adminlogin]:[adminpassword]@[your.couchdb.host]:[port]/_users/org.couchdb.user:[newuserid] -d '{"name":"[newusername]", "password":"[newuserpassword]", "roles":["reporter"], "type":"user"}' -H "Content-Type: application/json"
+```
+
+### Prior to CouchDB 1.2 (including Cloudant at the time of this writing)
+
