@@ -15,4 +15,9 @@ This allows you to deploy Acralyzer with simple command line instructions to a s
 CouchDB is all you need to have Acralyzer running. No server-side PHP/Java/Ruby/Python is involved.
 
 ## Requirements
-* A Linux based workstation (even a simple virtual machine hosted on windows) is required in order to install Erlang and the couchapp deplo [Erica](https://github.com/benoitc/erica)
+* A CouchApp deployment tool, for example:
+  * CouchApp: the original python command line tool. [Instructions are provided](http://couchapp.org/page/installing) to install it on Linux, Mac OS X, Windows (there is a [simple installer])
+  * [Erica](https://github.com/benoitc/erica): the future of CouchApp deployment. Available only on Linux for the moment.
+* A CouchDB instance:
+  * You can install one on your own server or your workstation for testing purposes, [instructions are provided for various OSes](http://wiki.apache.org/couchdb/Installation).
+  * The easiest way is to subscribe to a dedicated CouchDB hosting like [IrisCouch](http://www.iriscouch.com) or [Cloudant](http://www.cloudant.com). Both provide free service for low usage.
