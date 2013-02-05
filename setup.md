@@ -16,7 +16,7 @@ CouchDB is all you need to have Acralyzer running. No server-side PHP/Java/Ruby/
 
 ## Requirements
 * A CouchApp deployment tool, for example:
-  * CouchApp: the original python command line tool. [Instructions are provided](http://couchapp.org/page/installing) to install it on Linux, Mac OS X, Windows (there is a [simple installer])
+  * CouchApp: the original python command line tool. [Instructions are provided](http://couchapp.org/page/installing) to install it on Linux, Mac OS X, Windows (there is a [simple installer](https://github.com/downloads/couchapp/couchapp/couchapp-0.8.1-win.zip))
   * [Erica](https://github.com/benoitc/erica): the future of CouchApp deployment. Available only on Linux for the moment.
 * A CouchDB instance:
   * You can install one on your own server or your workstation for testing purposes, [instructions are provided for various OSes](http://wiki.apache.org/couchdb/Installation).
