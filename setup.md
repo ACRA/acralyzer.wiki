@@ -30,11 +30,11 @@ CouchDB is all you need to have Acralyzer running. No server-side PHP/Java/Ruby/
 Create a directory on your filesystem where you want to store these 2 projects. In this directory, execute the commands:
 
 ```shell
-$ git clone http://github.com/ACRA/acra-storage
+$ git clone http://github.com/ACRA/acra-storage.git
 ```
 
 ```shell
-$ git clone http://github.com/ACRA/acralyzer
+$ git clone http://github.com/ACRA/acralyzer.git
 ```
 
 This creates to directories `acra-storage` and `acralyzer` with each project's contents.
