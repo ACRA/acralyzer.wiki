@@ -120,13 +120,13 @@ Next, we can create a user record. In your favorite text editor, create a JSON d
     "password_sha": "[hashed_password]",
     "salt": "[generated_salt]"
 }
-``` 
+```
 
 POST this document to the _users db to create a record:
 
 ```shell
 $ curl --header "Content-Type: application/json" -X POST -u [adminuser]:[adminpassword] -p https://[your.couchdb.host]:[port]/_users -d '{ "_id": "org.couchdb.user:[newuserid]", "name": "[newusername]", "type": "user", "roles": ["reporter"], "password_sha": "[hashed_password]", "salt": "[generated_salt]" }' 
-``` 
+```
 
 ## Optional: create a 'reader' user
 
