@@ -8,6 +8,21 @@ So the first thing you need to do is define an admin account. This can be done e
 
 Once you define an admin user, only admins can create/delete databases or "design documents" which represent the core application behaviors. Any other anonymous user can read/write/delete documents.
 
-CoucApp developerscan 
+CouchApp developers can configure who can create/edit documents in a dedicated validation function, but read access can only be enforced at a database level.
 
+For Acralyzer, we defined that we needed:
+* an authenticated user to write reports in the database
+* eventually other authenticated users authorized to read reports
+* anonymous users capable of loading the user interface so that they can authenticate themselves as reports readers
 
+This gave birth to a system with 2 databases:
+* acra-storage: reports repository
+  * users with role "reporter" can write reports
+  * users with role "reader" can read all data in the database.
+* acralyzer: user interface
+  * anonymous users can read all data (this is mandatory if we want to let them load the user interface before authenticating...)
+  * once authenticated, a "reader" user can actually read reports data through the user interface
+
+Not implemented yet:
+* "readers" might be allowed to write data in the acralyzer database to store user preferences or configuration items
+* "readers" should be able to update some fields in the reports data (add comments, star, mark as fixed, etc) or delete reports.
