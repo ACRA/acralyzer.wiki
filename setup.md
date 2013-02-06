@@ -127,3 +127,30 @@ POST this document to the _users db to create a record:
 ```shell
 $ curl --header "Content-Type: application/json" -X POST -u [adminuser]:[adminpassword] -p https://[your.couchdb.host]:[port]/_users -d '{ "_id": "org.couchdb.user:[newuserid]", "name": "[newusername]", "type": "user", "roles": ["reporter"], "password_sha": "[hashed_password]", "salt": "[generated_salt]" }' 
 ``` 
+
+## Optional: create a 'reader' user
+
+If you want to give access to Acralyzer to people who you don't want to give admin acces to your couchdb, use the same method to create a second user which will receive the "reader" role.
+
+## Configure your application to send reports to your acra-storage
+
+In your Android Application class, update your ACRA configuration to look like the following:
+
+```java
+@ReportsCrashes(
+        formKey = "",
+        formUri = "https://acra.iriscouch.com/acra-storage/_design/acra-storage/_update/report",
+        reportType = Type.JSON,
+        httpMethod = Method.PUT,
+        formUriBasicAuthLogin="[reporteruser]",
+        formUriBasicAuthPassword="[reporterpassword]",
+        mode = ReportingInteractionMode.NOTIFICATION,
+        resToastText = com.example.android.touchexample.R.string.crash_toast_text,
+        resNotifTickerText = R.string.crash_notif_ticker_text,
+        resNotifTitle = R.string.crash_notif_title,
+        resNotifText = R.string.crash_notif_text,
+        resDialogText = R.string.crash_dialog_text,
+        )
+public class [YourApplication] extends Application {
+
+```
