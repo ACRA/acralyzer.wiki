@@ -1,5 +1,7 @@
 # Installing Acralyzer
 
+THIS DOCUMENT IS A WORK IN PROGRESS. PROJECT REPOSITORIES ARE NOT AVAILABLE YET.
+
 ## Components
 
 Acralyzer is built with 2 components:
@@ -139,18 +141,20 @@ In your Android Application class, update your ACRA configuration to look like t
 ```java
 @ReportsCrashes(
         formKey = "",
-        formUri = "https://acra.iriscouch.com/acra-storage/_design/acra-storage/_update/report",
+        formUri = "https://[your.couchdb.host]/acra-storage/_design/acra-storage/_update/report",
         reportType = Type.JSON,
         httpMethod = Method.PUT,
         formUriBasicAuthLogin="[reporteruser]",
         formUriBasicAuthPassword="[reporterpassword]",
+        // Your usual ACRA configuration
         mode = ReportingInteractionMode.NOTIFICATION,
         resToastText = com.example.android.touchexample.R.string.crash_toast_text,
         resNotifTickerText = R.string.crash_notif_ticker_text,
         resNotifTitle = R.string.crash_notif_title,
         resNotifText = R.string.crash_notif_text,
         resDialogText = R.string.crash_dialog_text,
+        ...
         )
 public class [YourApplication] extends Application {
-
+    ...
 ```
