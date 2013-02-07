@@ -8,11 +8,11 @@ So the first thing you need to do is define an admin account. This can be done e
 
 Once you define an admin user, only admins can create/delete databases or "design documents" which represent the core application behaviors. Any other anonymous user can read/write/delete non-design documents.
 
-CouchApp developers can configure who can create/edit documents in a dedicated validation function, but read access can only be enforced at a database level.
+CouchApp developers can configure who can create/edit documents in a dedicated validation function, but read access can only be enforced at a whole database level, not per document.
 
 For Acralyzer, we defined that we needed:
-* an authenticated user to write reports in the database
-* eventually other authenticated users authorized to read reports
+* an authenticated user to write reports in the database. Its credentials will be provided in the ACRA configuration in the Android application.
+* other authenticated users authorized to read reports
 * anonymous users capable of loading the user interface so that they can authenticate themselves as reports readers
 
 This gave birth to a system with 2 databases:
