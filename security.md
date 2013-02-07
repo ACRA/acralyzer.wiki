@@ -19,9 +19,10 @@ This gave birth to a system with 2 databases:
 * acra-storage: reports repository
   * users with role "reporter" can write reports
   * users with role "reader" can read all data in the database.
+  * anonymous readers can't read or write anything
 * acralyzer: user interface
-  * anonymous users can read all data (this is mandatory if we want to let them load the user interface before authenticating...)
-  * once authenticated, a "reader" user can actually read reports data through the user interface
+  * anonymous users can read all data (this is mandatory if we want to let them load the user interface before authenticating...). There is NO data related to your crashes in this database.
+  * once authenticated, a "reader" user can actually read reports data from acra-storage through the user interface served by acralyzer
 
 Not implemented yet:
 * "readers" might be allowed to write data in the acralyzer database to store user preferences or configuration items
