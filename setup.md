@@ -38,6 +38,15 @@ $ git clone http://github.com/ACRA/acralyzer.git
 
 This creates to directories `acra-storage` and `acralyzer` with each project's contents.
 
+## Turn off Admin Party
+
+You can read [a more detailed description of the security model of CouchDB adapted to Acralyzer](security).
+
+Unless you don't care about your whole database being writable/destroyable by anyone, you should turn off the 'Admin
+Party' mode off by creating an admin user.
+
+After this is done, only your admin users can create/delete database and update application design documents.
+
 ## Deploy acra-storage
 
 Deploy the first couchapp using the following command lines:
@@ -178,3 +187,11 @@ In your Android Application class, update your ACRA configuration to look like t
 public class [YourApplication] extends Application {
     ...
 ```
+
+## Handling more Android apps
+
+You can create several `acra-[yourappname]` databases to handle reports from different apps.
+
+All you have to do is `couchapp push` the acra-storage instance and setup its users.
+
+Acralyzer discovers automatically all `acra-*` databases as application crashes reports repositories.
