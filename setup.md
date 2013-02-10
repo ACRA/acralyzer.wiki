@@ -42,7 +42,7 @@ This creates to directories `acra-storage` and `acralyzer` with each project's c
 
 You can read [a more detailed description of the security model of CouchDB adapted to Acralyzer](security).
 
-Unless you don't care about your whole database being writable/destroyable by anyone, you should turn off the 'Admin
+Unless you don't care about your whole database being writable/destroyable by anyone, you should turn the 'Admin
 Party' mode off by creating an admin user.
 
 After this is done, only your admin users can create/delete database and update application design documents.
@@ -56,7 +56,7 @@ $ cd acra-storage
 $ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acra-[yourappname]
 ```
 
-Replace all `[parametters]` with the correct values for your situation, for example, let's imagine I work for the company ACME and we develop an Android application called GreatApp. We have subscribed to an IrisCouch hosting with a hostname `acme.iriscouch.com`. The couchapp push command would look like:
+Replace all `[parameters]` with the correct values for your situation, for example, let's imagine I work for the company ACME and we develop an Android application called GreatApp. We have subscribed to an IrisCouch hosting with a hostname `acme.iriscouch.com`. The couchapp push command would look like:
 
 ```shell
 $ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acra-greatapp
