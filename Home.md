@@ -1,3 +1,10 @@
+
+Already aware of what is ACRA ?
+
+Alright then, here's what you might be looking for:
+* [How to install Acralyzer](setup)
+* [Acralyzer user manual](usermanual)
+
 ## What is Acralyzer
 
 Acralyzer is a project aiming at offering a free, independent, open source backend for [ACRA](http://acra.ch) reports.
@@ -75,12 +82,3 @@ With this architecture, we can build a tool which:
 * offers a frontend built with standard HTML+JS components, using cutting-edge framework and visualization libraries.
 * is not subject to any vendor locking.
 
-## Video demo
-
-You can [watch here a screencast of an early development version](http://youtu.be/fD4YPSndf08) with the following features:
-- hosted on iriscouch free plan
-- user authentication
-- timeline graph with dynamic granularity change
-- pie chart with android version shares or android sdk version shares or application version shares... 
-- list of 10 latest reports
-- display full details of selected reports
