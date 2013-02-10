@@ -5,6 +5,8 @@ Alright then, here's what you might be looking for:
 * [How to install Acralyzer](wiki/setup)
 * [Acralyzer user manual](wiki/usermanual)
 
+Acralyzer is in early alpha state. Every enhancement idea is welcome. Pull requests are appreciated too.
+
 ## What is Acralyzer
 
 Acralyzer is a project aiming at offering a free, independent, open source backend for [ACRA](http://acra.ch) reports.
