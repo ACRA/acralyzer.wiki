@@ -39,3 +39,17 @@ This RSS stream requires a login. You can use either your CouchDB credentials or
 user for this application database.
 
 # Reports Browser
+
+The `Reports Browser` tab is dedicated to exploring your reports database.
+
+[[img/reportsbrowser.png]]
+
+The upper toolbar gives you some control:
+* number of reports per page
+* select a filter per android version or per app version
+* if a filter is selected, chose one possible value for this filter
+* a search box which can refine the results by displaying only the reports in this results set which contain some
+  specific text
+* the checkbox "All reports attributes" performs the text search filtering on the full content of the reports retrieved
+  in the current page
+
