@@ -44,7 +44,7 @@ Deploy the first couchapp using the following command lines:
 
 ```shell
 $ cd acra-storage
-$ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acra-[yourApplicationName]
+$ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acra-[yourappname]
 ```
 
 Replace all `[parametters]` with the correct values for your situation, for example, let's imagine I work for the company ACME and we develop an Android application called GreatApp. We have subscribed to an IrisCouch hosting with a hostname `acme.iriscouch.com`. The couchapp push command would look like:
@@ -161,7 +161,7 @@ In your Android Application class, update your ACRA configuration to look like t
 ```java
 @ReportsCrashes(
         formKey = "",
-        formUri = "https://[your.couchdb.host]/acra-storage/_design/acra-storage/_update/report",
+        formUri = "https://[your.couchdb.host]/acra-[yourappname]/_design/acra-storage/_update/report",
         reportType = Type.JSON,
         httpMethod = Method.PUT,
         formUriBasicAuthLogin="[reporteruser]",
