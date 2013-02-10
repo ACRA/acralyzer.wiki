@@ -15,6 +15,7 @@ This allows you to deploy Acralyzer with simple command line instructions to a s
 CouchDB is all you need to have Acralyzer running. No server-side PHP/Java/Ruby/Python is involved.
 
 ## Requirements
+
 * Git to fetch the projects repositories from Github.
 * A CouchApp deployment tool, for example:
   * CouchApp: the original python command line tool. [Instructions are provided](http://couchapp.org/page/installing) to install it on Linux, Mac OS X, Windows (there is a [simple installer for Windows](https://github.com/downloads/couchapp/couchapp/couchapp-0.8.1-win.zip))
@@ -46,7 +47,7 @@ $ cd acra-storage
 $ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acra-[yourApplicationName]
 ```
 
-Replace all @[parametters]@ with the correct values for your situation, for example, let's imagine I work for the company ACME and we develop an Android application called GreatApp. We have subscribed to an IrisCouch hosting with a hostname @acme.iriscouch.com@. The couchapp push command would look like:
+Replace all `[parametters]` with the correct values for your situation, for example, let's imagine I work for the company ACME and we develop an Android application called GreatApp. We have subscribed to an IrisCouch hosting with a hostname `acme.iriscouch.com`. The couchapp push command would look like:
 
 ```shell
 $ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acra-greatapp
@@ -54,7 +55,7 @@ $ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acra-greatapp
 
 ## Deploy acralyzer
 
-Edit the file @acralyzer/_attachments/config/config.js@ and update the variable acralyzerConfig.defaultApp with the name of your app. Witj the previous example, you have to change:
+Edit the file `acralyzer/_attachments/config/config.js` and update the variable `acralyzerConfig.defaultApp` with the name of your app. With the previous example, you have to change:
 
 ```javascript
     // Update this variable with the name of your app:
@@ -75,18 +76,16 @@ $ cd ../acralyzer
 $ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acralyzer
 ```
 
-Replace all the @[parameters]@ with the values for your couchdb instance. With the same example as above, it looks like:
+Replace all the `[parameters]` with the values for your couchdb instance. With the same example as above, it looks like:
 ```shell
 $ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acralyzer
 ``` 
 
 As a result, a message should be displayed guiding you to the home page of your acralyzer instance.
 
-
-
 ```shell
 2013-02-05 23:44:15 [INFO] Visit your CouchApp here:
-http://your.couchdb.host/acralyzer/_design/acralyzer/index.html
+http://acme.iriscouch.com/acralyzer/_design/acralyzer/index.html
 ```
 
 You can already visit this link and see an empty dashboard layout.
