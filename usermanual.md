@@ -1,10 +1,8 @@
 # Acralyzer user manual
 
-[[img/loader.gif]]Work in progress.
-
 This page describes the usage of the Acralyzer user interface.
 
-# Connect and login
+## Connect and login
 
 When you first connect to your Acralyzer instance, you get an empty dashboard:
 
@@ -19,7 +17,7 @@ displayed in the navigation bar with a button allowing to close your session.
 
 [[img/loggedin.png]]
 
-# Dashboard
+## Dashboard
 
 [[img/dashboard.png]]
 
@@ -31,14 +29,14 @@ api level, device)
 
 [[img/dashboard-reportdetails.png]]
 
-# RSS Stream
+## RSS Stream
 
 You can get an RSS stream of your crashes by copying the link of the RSS icon [[img/rss.png]].
 
 This RSS stream requires a login. You can use either your CouchDB credentials or those of a user you have defined as a
 user for this application database.
 
-# Reports Browser
+## Reports Browser
 
 The `Reports Browser` tab is dedicated to exploring your reports database. It displays a list of reports in descending
 chronological order:
