@@ -53,7 +53,7 @@ Replace all `[parametters]` with the correct values for your situation, for exam
 $ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acra-greatapp
 ```
 
-## Deploy acralyzer
+## Configure and deploy acralyzer
 
 Edit the file `acralyzer/_attachments/config/config.js` and update the variable `acralyzerConfig.defaultApp` with the name of your app. With the previous example, you have to change:
 
