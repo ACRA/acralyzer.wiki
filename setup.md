@@ -88,7 +88,7 @@ $ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acralyzer
 Replace all the `[parameters]` with the values for your couchdb instance. With the same example as above, it looks like:
 ```shell
 $ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acralyzer
-``` 
+```
 
 As a result, a message should be displayed guiding you to the home page of your acralyzer instance.
 
