@@ -2,8 +2,8 @@
 Already aware of what is ACRA ?
 
 Alright then, here's what you might be looking for:
-* [How to install Acralyzer](setup)
-* [Acralyzer user manual](usermanual)
+* [How to install Acralyzer](wiki/setup)
+* [Acralyzer user manual](wiki/usermanual)
 
 ## What is Acralyzer
 
