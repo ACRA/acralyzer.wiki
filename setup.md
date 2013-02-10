@@ -14,6 +14,14 @@ This allows you to deploy Acralyzer with simple command line instructions to a s
 
 CouchDB is all you need to have Acralyzer running. No server-side PHP/Java/Ruby/Python is involved.
 
+
+## CouchDB admin with Futon
+
+Futon is the CouchDB admin application. It is usually available at the URL http://your.couchdb.instance/_utils.
+
+Some hosting services such as Cloudant host Futon on a different URL. For Cloudant, you have to connect to the Cloudant
+dashboard and select a database. An option to
+
 ## Requirements
 
 * Git to fetch the projects repositories from Github.
@@ -169,6 +177,9 @@ You can set who is allowed to read one databse in Futon:
 * Click on `Security`
 * set `["reader"]` in the Members Roles input and click `Update`
 [[img/futon-setdbroles.png]]
+
+If your host is Cloudant, you can grant permissions to your users by following
+[these instructions](http://support.cloudant.com/customer/portal/articles/359311-users-authorization-on-cloudant).
 
 ## Configure your application to send reports to your acra-storage
 
