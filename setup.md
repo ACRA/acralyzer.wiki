@@ -165,6 +165,9 @@ If you want to give access to Acralyzer to people who you don't want to give adm
 method to create a second user which will receive the "reader" role.
 
 You can set who is allowed to read one databse in Futon:
+* From your Futon root, select a database
+* Click on `Security`
+* set `["reader"]` in the Members Roles input and click `Update`
 [[img/futon-setdbroles.png]]
 
 ## Configure your application to send reports to your acra-storage
