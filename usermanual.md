@@ -56,3 +56,19 @@ Below the list of reports, you have two buttons `Newer` and `Older` allowing you
 reports.
 
 Clicking on the magnifier button of a report line displays the full contents of this report.
+
+## Report Details
+
+Report Details view displays all report fields as a detailed hierarchical table.
+
+A summary is displayed first with the most used fields:
+
+[[img/reportdetails-summary.png]]
+
+All attributes are then listed:
+
+[[img/reportdetails-full.png]]
+
+Attributes containing array of values are listed as a condensed view. You just have to click on a condensed view to
+display its whole content.
+

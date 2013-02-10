@@ -183,6 +183,9 @@ If your host is Cloudant, you can grant permissions to your users by following
 
 ## Configure your application to send reports to your acra-storage
 
+You need ACRA v4.5.x to send reports to Acralyzer.
+There is no official release for this version for the moment, but you can get a [SNAPSHOT build from the Maven central repository](https://oss.sonatype.org/content/repositories/snapshots/ch/acra/acra/4.5.0-SNAPSHOT/).
+
 In your Android Application class, update your ACRA configuration to look like the following:
 
 ```java
