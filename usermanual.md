@@ -7,13 +7,16 @@ This page describes the usage of the Acralyzer user interface.
 # Connect and login
 
 When you first connect to your Acralyzer instance, you get an empty dashboard:
+
 [[img/emptydashboard.png]]
 
 First thing to do is login, by clicking on the `login` button in the right end of the navigation bar.
+
 [[img/credentials.png]]
 
 Use your CouchDB admin login or a dedicated `reader` user if you created one. Once logged in, your username is
 displayed in the navigation bar with a button allowing to close your session.
+
 [[img/loggedin.png]]
 
 # Dashboard
