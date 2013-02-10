@@ -1,7 +1,5 @@
 # Installing Acralyzer
 
-**THIS DOCUMENT IS A WORK IN PROGRESS. PROJECT REPOSITORIES ARE NOT AVAILABLE YET.**
-
 ## Components
 
 Acralyzer is built with 2 components:
@@ -45,10 +43,30 @@ Deploy the first couchapp using the following command lines:
 
 ```shell
 $ cd acra-storage
-$ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acra-storage
+$ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acra-[yourApplicationName]
 ```
 
+Replace all @[parametters]@ with the correct values for your situation, for example, let's imagine I work for the company ACME and we develop an Android application called GreatApp. We have subscribed to an IrisCouch hosting with a hostname @acme.iriscouch.com@. The couchapp push command would look like:
+
+```shell
+$ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acra-greatapp
+``` 
+
 ## Deploy acralyzer
+
+Edit the file @acralyzer/_attachments/config/config.js@ and update the variable acralyzerConfig.defaultApp with the name of your app. Witj the previous example, you have to change:
+
+```javascript
+    // Update this variable with the name of your app:
+    acralyzerConfig.defaultApp = "storage";
+```
+
+into:
+
+```javascript
+    // Update this variable with the name of your app:
+    acralyzerConfig.defaultApp = "greatapp";
+```
 
 Deploy the second couchapp using the following command lines:
 
@@ -57,7 +75,10 @@ $ cd ../acralyzer
 $ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acralyzer
 ```
 
-Replace all the [parameters] with the values for your couchdb instance.
+Replace all the @[parameters]@ with the values for your couchdb instance. With the same example as above, it looks like:
+```shell
+$ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acralyzer
+``` 
 
 As a result, a message should be displayed guiding you to the home page of your acralyzer instance.
 
