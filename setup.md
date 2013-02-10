@@ -161,7 +161,11 @@ $ curl --header "Content-Type: application/json" -X POST -u [adminuser]:[adminpa
 
 ## Optional: create a 'reader' user
 
-If you want to give access to Acralyzer to people who you don't want to give admin acces to your couchdb, use the same method to create a second user which will receive the "reader" role.
+If you want to give access to Acralyzer to people who you don't want to give admin access to your couchdb, use the same
+method to create a second user which will receive the "reader" role.
+
+You can set who is allowed to read one databse in Futon:
+[[img/futon-setdbroles.png]]
 
 ## Configure your application to send reports to your acra-storage
 
