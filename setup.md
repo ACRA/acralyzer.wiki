@@ -51,7 +51,7 @@ Replace all `[parametters]` with the correct values for your situation, for exam
 
 ```shell
 $ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acra-greatapp
-``` 
+```
 
 ## Deploy acralyzer
 
