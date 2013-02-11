@@ -72,7 +72,7 @@ $ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acra-greatapp
 
 ## Configure and deploy acralyzer
 
-Edit the file `acralyzer/_attachments/config/config.js` and update the variable `acralyzerConfig.defaultApp` with the name of your app. With the previous example, you have to change:
+Edit the file `acralyzer/_attachments/script/config.js` and update the variable `acralyzerConfig.defaultApp` with the name of your app. With the previous example, you have to change:
 
 ```javascript
     // Update this variable with the name of your app:
