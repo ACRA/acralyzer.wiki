@@ -44,7 +44,7 @@ $ git clone http://github.com/ACRA/acra-storage.git
 $ git clone http://github.com/ACRA/acralyzer.git
 ```
 
-This creates to directories `acra-storage` and `acralyzer` with each project's contents.
+This creates two directories `acra-storage` and `acralyzer` with each project's contents.
 
 ## Turn off Admin Party
 
