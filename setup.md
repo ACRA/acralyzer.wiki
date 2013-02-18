@@ -25,6 +25,7 @@ dashboard and select a database. An option to
 ## Requirements
 
 * Git to fetch the projects repositories from Github.
+* cURL - Windows users can get it [here](http://curl.haxx.se/dlwiz/?type=bin&os=Win32&flav=-&ver=2000%2FXP )
 * A CouchApp deployment tool, for example:
   * CouchApp: the original python command line tool. [Instructions are provided](http://couchapp.org/page/installing) to install it on Linux, Mac OS X, Windows (there is a [simple installer for Windows](https://github.com/downloads/couchapp/couchapp/couchapp-0.8.1-win.zip))
   * [Erica](https://github.com/benoitc/erica): the new generation of CouchApp deployment. Available only on Linux for the moment.
@@ -114,7 +115,7 @@ You need to create such a new user in your couchdb database and give him the rol
 
 ### CouchDB 1.2 and later (including IrisCouch)
 
-Use `curl` (Windows users can get it [here](http://curl.haxx.se/dlwiz/?type=bin&os=Win32&flav=-&ver=2000%2FXP ) to create a new user:
+Use `curl` to create a new user:
 
 ```shell
 $ curl -X PUT -u [adminuser]:[adminpassword] http://[your.couchdb.host]:[port]/_users/org.couchdb.user:[newuserid] -d '{"name":"[newusername]", "password":"[newuserpassword]", "roles":["reporter"], "type":"user"}' -H "Content-Type: application/json"
@@ -125,16 +126,22 @@ $ curl -X PUT -u [adminuser]:[adminpassword] http://[your.couchdb.host]:[port]/_
 Before CouchDB 1.2, user creation requires sending a salted hashed password.
 You can follow [this procedure](cloudant-create-user) to create your users.
 
+## Secure access to your storage database
+
+You can set who is allowed to read the content of one database in Futon:
+* From your Futon root, select your `acra-[yourApp]` database
+* Click on `Security`
+* set `["reader"]` in the Members Roles input and click `Update`
+[[img/futon-setdbroles.png]]
+
+  The `acralyzer` database can (and should) stay readable to anyone. This will let you access to the app and login
+  without having first to login in Futon. All your sensible data is stored in the acra-storage instance and is readable
+  to admins or users with the "reader" role.
+
 ## Optional: create a 'reader' user
 
 If you want to give access to Acralyzer to people who you don't want to give admin access to your couchdb, use the same
 method to create a second user which will receive the "reader" role.
-
-You can set who is allowed to read one databse in Futon:
-* From your Futon root, select a database
-* Click on `Security`
-* set `["reader"]` in the Members Roles input and click `Update`
-[[img/futon-setdbroles.png]]
 
 If your host is Cloudant, you can grant permissions to your users by following
 [these instructions](http://support.cloudant.com/customer/portal/articles/359311-users-authorization-on-cloudant).
