@@ -163,7 +163,7 @@ In your Android Application class, update your ACRA configuration to look like t
         formUriBasicAuthPassword="[reporterpassword]",
         // Your usual ACRA configuration
         mode = ReportingInteractionMode.NOTIFICATION,
-        resToastText = com.example.android.touchexample.R.string.crash_toast_text,
+        resToastText = R.string.crash_toast_text,
         resNotifTickerText = R.string.crash_notif_ticker_text,
         resNotifTitle = R.string.crash_notif_title,
         resNotifText = R.string.crash_notif_text,
