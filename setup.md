@@ -136,7 +136,7 @@ You can set who is allowed to read the content of one database in Futon:
 
   The `acralyzer` database can (and should) stay readable to anyone. This will let you access to the app and login
   without having first to login in Futon. All your sensible data is stored in the acra-storage instance and is readable
-  to admins or users with the "reader" role.
+  only to admins or users with the "reader" role.
 
 ## Optional: create a 'reader' user
 
