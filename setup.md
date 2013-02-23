@@ -118,7 +118,7 @@ You need to create such a new user in your couchdb database and give him the rol
 Use `curl` to create a new user:
 
 ```shell
-$ curl -X PUT -u [adminuser]:[adminpassword] http://[your.couchdb.host]:[port]/_users/org.couchdb.user:[newuserid] -d '{"name":"[newusername]", "password":"[newuserpassword]", "roles":["reporter"], "type":"user"}' -H "Content-Type: application/json"
+$ curl -X PUT -u [adminuser]:[adminpassword] http://[your.couchdb.host]:[port]/_users/org.couchdb.user:[newuserid] -d '{"name":"[newusername]", "password":"[newuserpassword]", "roles":["reporter", "reader"], "type":"user"}' -H "Content-Type: application/json"
 ```
 
 ### Prior to CouchDB 1.2 (including Cloudant at the time of this writing)
