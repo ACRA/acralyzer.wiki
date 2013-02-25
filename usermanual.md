@@ -29,12 +29,23 @@ api level, device)
 
 [[img/dashboard-reportdetails.png]]
 
+A direct link on the top right of the report summary allows you to book mark or share this specific report.
+
 ## RSS Stream
 
 You can get an RSS stream of your crashes by copying the link of the RSS icon [[img/rss.png]].
 
 This RSS stream requires a login. You can use either your CouchDB credentials or those of a user you have defined as a
 user for this application database.
+
+## Background polling
+
+In the navigation bar, an indicator shows the state of background polling:
+* [[img/polling.gif]] background polling is activated, you will be notified immediately when new reports are received.
+* [[img/not-polling.gif]] background polling is disabled, you have to refresh the browser manually.
+
+Clicking on the polling indicator switches between its 2 possible states.
+
 
 ## Reports Browser
 
