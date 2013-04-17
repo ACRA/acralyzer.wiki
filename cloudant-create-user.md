@@ -28,7 +28,7 @@ Next, we can create a user record. In your favorite text editor, create a JSON d
 
 ```json
 {
-    "_id": "org.couchdb.user:[newuserid]",
+    "_id": "org.couchdb.user:[newusername]",
     "name": "[newusername]",
     "type": "user",
     "roles": ["reporter"],
