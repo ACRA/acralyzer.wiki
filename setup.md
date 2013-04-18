@@ -167,6 +167,12 @@ In your Android Application class, update your ACRA configuration to look like t
         ...
         )
 public class [YourApplication] extends Application {
+    
+  @Override
+  public final void onCreate() {
+    super.onCreate();
+    ACRA.init(this);
+  }
     ...
 ```
 
