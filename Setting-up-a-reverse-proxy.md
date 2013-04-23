@@ -2,9 +2,9 @@
 
 Due to the limitation of the native CouchDB user management, unless you use Cloudant hosting there is no way for setting up a user which can write and only write to the acra-storage database. This means that anybody with the reporter credentials can have a full read acces to your whole crash reports database. These credentials can be hacked by decompiling the Android application package (.apk file).
 
-One workaround for this is to avoid including your reporter user directly in your application by setting up a reverse proxy. This requires having access to an http server with advanced configuration rights.
+One workaround for this is to avoid including your reporter user directly in your application by setting up a reverse proxy. This requires having access to an http server with advanced configuration rights. This should not be an issue if you're hosting CouchDB on your own servers.
 
-We propose here 2 configurations, for Apache Httpd and Nginx.
+We propose here 3 configurations, for Apache Httpd and Nginx or through a PHP script.
 
 ## Apache httpd
 
@@ -37,3 +37,7 @@ server {
 ```
 
 With such a configuration, you then just need to configure ACRA with https://mydomain.com/crash_report/acra-myapp as the `formUri`.
+
+## PHP script
+
+_TODO_
