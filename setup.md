@@ -132,7 +132,7 @@ Use `curl` to create a new user:
 $ curl -X PUT -u [adminuser]:[adminpassword] http://[your.couchdb.host]:[port]/_users/org.couchdb.user:[newusername] -d '{"name":"[newusername]", "password":"[newuserpassword]", "roles":["reporter", "reader"], "type":"user"}' -H "Content-Type: application/json"
 ```
 
-> Be aware that there is a security issue with this setup. As you might have noticed, we can't use the `reporter` role without the `reader` role with the current native CouchDB security management. This means that if your reporter user credentials were to be leaked (via decompilation) from your APK, a malicious hacker could have access to your full reports database. You can secure your data by [setting up a reverse proxy].
+> Be aware that there is a security issue with this setup. As you might have noticed, we can't use the `reporter` role without the `reader` role with the current native CouchDB security management. This means that if your reporter user credentials were to be leaked (via decompilation) from your APK, a malicious hacker could have access to your full reports database. You can secure your data by [setting up a reverse proxy](Setting-up-a-reverse-proxy).
 
 ### Prior to CouchDB 1.2
 
