@@ -4,7 +4,7 @@ Due to the limitation of the native CouchDB user management, unless you use Clou
 
 One workaround for this is to avoid including your reporter user directly in your application by setting up a reverse proxy. This requires having access to an http server with advanced configuration rights. This should not be an issue if you're hosting CouchDB on your own servers.
 
-We propose here 3 configurations, for Apache Httpd and Nginx or through a PHP script.
+We propose here 3 configurations, for Apache Httpd, Nginx or through a PHP script.
 
 ## Apache httpd
 
