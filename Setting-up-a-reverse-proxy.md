@@ -8,7 +8,43 @@ We propose here 3 configurations, for Apache Httpd and Nginx or through a PHP sc
 
 ## Apache httpd
 
-_TODO_
+This requires mod_rewrite, mod_proxy and mod_headers.
+
+The report user and password have to be base64 encoded before being added to the Apache configuration. You can use online services to encode a string composed like `username:password`.
+
+For example, with a username `acra` and a password `r3p0rts`, you have to encode the string `acra:r3p0rts`. The encoded value for this specific example is `YWNyYTpyM3AwcnRz`.
+
+### In a .htaccess file
+
+On your webserver, create a directory in your document root which will be used as a path to post reports to.
+
+For example in the document root of the server `www.acme.com`, let's create an `acra` directory.
+
+In this acra directory, let's create an .htaccess file, where you write the following configuration:
+
+```
+SetEnvIf Request_URI acraproxy acraproxy
+RequestHeader set Authorization "Basic YWNyYTpyM3AwcnRz" env=acraproxy
+RewriteEngine On
+RewriteRule ^acraproxy/(.*)$ http://acra.iriscouch.com/acra-storage/_design/acra-storage/_update/report/$1 [P]
+```
+_Don't forget to replace YWNyYTpyM3AwcnRz with your own base64-encoded credentials._
+
+In your ACRA configuration, just set the `formUri` to `http://www.acme.com/acra/acraproxy`.
+
+### In a virtualhost configuration
+
+If you prefer using a configuration inside a virtualhost then you would have to add the following configuration:
+
+```
+SetEnvIf Request_URI acraproxy acraproxy
+RequestHeader set Authorization "Basic YWNyYTpyM3AwcnRz" env=acraproxy
+RewriteEngine On
+RewriteRule ^/acraproxy/(.*)$ http://acra.iriscouch.com/acra-storage/_design/acra-storage/_update/report/$1 [P]
+```
+_Don't forget to replace YWNyYTpyM3AwcnRz with your own base64-encoded credentials._
+
+Your `formUri` would be `http://www.acme.com/acraproxy` 
 
 ## Nginx
 
