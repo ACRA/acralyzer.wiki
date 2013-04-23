@@ -104,6 +104,9 @@ In this folder, create a file acraproxy.php:
 		$result = curl_exec($curl); 
 		echo $result;
 	} else {
+		// If not a PUT request, just get the root of the CouchDB.
+		// This allows to check with a browser that the path from your php server
+		// to the couch instance is operational.
 		$curl = curl_init($COUCH_INSTANCE); 
 		curl_setopt($curl, CURLOPT_FAILONERROR, true); 
 		curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true); 
