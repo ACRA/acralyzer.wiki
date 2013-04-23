@@ -12,6 +12,8 @@ _TODO_
 
 ## Nginx
 
+_Thanks to Andy Stone_
+
 ```
 server {
   server_name MYDOMAIN.COM
