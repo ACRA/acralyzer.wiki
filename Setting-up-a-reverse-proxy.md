@@ -78,7 +78,7 @@ With such a configuration, you then just need to configure ACRA with https://myd
 
 ## PHP script
 
-This requires mod_rewrite.
+This requires mod_rewrite and php5-curl.
 
 Create a folder on your php web server, for example `http://www.acme.com/acra`
 
