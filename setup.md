@@ -19,8 +19,7 @@ CouchDB is all you need to have Acralyzer running. No server-side PHP/Java/Ruby/
 
 Futon is the CouchDB admin application. It is usually available at the URL http://your.couchdb.instance/_utils.
 
-Some hosting services such as Cloudant host Futon on a different URL. For Cloudant, you have to connect to the Cloudant
-dashboard and select a database. An option to
+Some hosting services such as Cloudant host Futon on a different URL. For Cloudant, you have to connect to the Cloudant dashboard and select a database. A `View in Futon` button is available.
 
 ## Requirements
 
