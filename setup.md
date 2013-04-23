@@ -137,7 +137,7 @@ $ curl -X PUT -u [adminuser]:[adminpassword] http://[your.couchdb.host]:[port]/_
 ### Prior to CouchDB 1.2
 
 Before CouchDB 1.2, user creation requires sending a salted hashed password.
-You can follow [this procedure](cloudant-create-user) to create your users.
+You can follow [this procedure](Create-users-before-CouchDB-1.2) to create your users.
 
 ## Optional: create a 'reader' user
 
