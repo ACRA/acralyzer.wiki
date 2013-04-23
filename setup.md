@@ -170,8 +170,8 @@ In your Android Application class, update your ACRA configuration to look like t
 @ReportsCrashes(
         formKey = "",
         formUri = "https://[your.couchdb.host]/acra-[yourappname]/_design/acra-storage/_update/report",
-        reportType = HttpSender.Type.JSON,
-        httpMethod = HttpSender.Method.PUT,
+        reportType = org.acra.sender.HttpSender.Type.JSON,
+        httpMethod = org.acra.sender.HttpSender.Method.PUT,
         formUriBasicAuthLogin="[reporteruser]",
         formUriBasicAuthPassword="[reporterpassword]",
         // Your usual ACRA configuration
