@@ -12,7 +12,7 @@ _TODO_
 
 ## Nginx
 
-_Thanks to Andy Stone_
+_Thanks to Andy from Stonekick_
 
 ```
 server {
