@@ -31,7 +31,7 @@ dashboard and select a database. An option to
   * [Erica](https://github.com/benoitc/erica): the new generation of CouchApp deployment. Available only on Linux for the moment.
 * A CouchDB instance:
   * You can install one on your own server or your workstation for testing purposes, [instructions are provided for various OSes](http://wiki.apache.org/couchdb/Installation).
-  * The easiest way is to subscribe to a dedicated CouchDB hosting like [IrisCouch](http://www.iriscouch.com) or [Cloudant](http://www.cloudant.com). Both provide free service for low usage.
+  * The easiest way is to subscribe to a dedicated CouchDB hosting like [IrisCouch](http://www.iriscouch.com) or [Cloudant](http://www.cloudant.com). Both provide free service for low usage. Cloudant offers a more secured user management but a less recent CouchDB version (fully compatible with Acralyzer though).
 
 ## Get acra-storage and acralyzer projects from Github
 
@@ -48,6 +48,8 @@ $ git clone http://github.com/ACRA/acralyzer.git
 This creates two directories `acra-storage` and `acralyzer` with each project's contents.
 
 ## Turn off Admin Party
+
+This does not apply to Cloudant where Admin Party is not activated on fresh instances.
 
 You can read [a more detailed description of the security model of CouchDB adapted to Acralyzer](security).
 
@@ -111,9 +113,19 @@ You can already visit this link and see an empty dashboard layout.
 ## Create a 'reporter' user
 
 The acra-storage database is configured to let only identified users insert data (reports).
-You need to create such a new user in your couchdb database and give him the role 'reporter'.
+You need to create such a new user in your couchdb database.
 
-### CouchDB 1.2 and later (including IrisCouch)
+### Cloudant hosting - using an API key
+
+[Cloudant](http://www.cloudant.com) offers its own security management on top of CouchDB. It is a really interesting system because it overcomes the limitations of the actual CouchDB users/roles management in enabling a specific `_writer` role dissociated from the `_reader` role.
+
+From your Cloudant account dashboard, choose your `acra-storage` database instance and go to the `permissions` tab.
+
+Click the `Generate API key` button. This outputs a Key and a password. The Key is actually a generated username and you will use it with its password as your reporter user.
+
+To ensure that this specific user can only write (and not read) in your crash reports database, in the `Permissions` pane on the left check only the `Write` permission on the line corresponding to the generated API key.  
+
+### CouchDB 1.2 and later (including IrisCouch hosting)
 
 Use `curl` to create a new user:
 
@@ -121,7 +133,9 @@ Use `curl` to create a new user:
 $ curl -X PUT -u [adminuser]:[adminpassword] http://[your.couchdb.host]:[port]/_users/org.couchdb.user:[newusername] -d '{"name":"[newusername]", "password":"[newuserpassword]", "roles":["reporter", "reader"], "type":"user"}' -H "Content-Type: application/json"
 ```
 
-### Prior to CouchDB 1.2 (including Cloudant at the time of this writing)
+> Be aware that there is a security issue with this setup. As you might have noticed, we can't use the `reporter` role without the `reader` role with the current native CouchDB security management. This means that if your reporter user credentials were to be leaked (via decompilation) from your APK, a malicious hacker could have access to your full reports database. You can secure your data by (setting up a reverse proxy).
+
+### Prior to CouchDB 1.2
 
 Before CouchDB 1.2, user creation requires sending a salted hashed password.
 You can follow [this procedure](cloudant-create-user) to create your users.
