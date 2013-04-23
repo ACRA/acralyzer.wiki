@@ -1,0 +1,39 @@
+# Why setting up a reverse proxy in frount of your CouchDB ?
+
+Due to the limitation of the native CouchDB user management, unless you use Cloudant hosting there is no way for setting up a user which can write and only write to the acra-storage database. This means that anybody with the reporter credentials can have a full read acces to your whole crash reports database. These credentials can be hacked by decompiling the Android application package (.apk file).
+
+One workaround for this is to avoid including your reporter user directly in your application by setting up a reverse proxy. This requires having access to an http server with advanced configuration rights.
+
+We propose here 2 configurations, for Apache Httpd and Nginx.
+
+## Apache httpd
+
+_TODO_
+
+## Nginx
+
+```
+server {
+  server_name MYDOMAIN.COM
+  listen *:80;
+  [ any other nginx config here ]
+
+  location  /crash_report {
+    rewrite /crash_report/(.*)/(.*) /$1/_design/acra-storage/_update/report/$2 break;
+    proxy_pass http://MYACCOUNT.IRISCOUCH.COM;
+
+    # This is the couchdb reporter user and password base64 encoded (reporter:mypassword in this case, you'll need to change it to match yours)
+    proxy_set_header Authorization "Basic cmVwb3J0ZXI6bXlwYXNzd29yZA=="
+
+    # This rewrites the location header line in the response so it doesn't reveal http://myaccount.iriscouch.com
+    proxy_redirect default;
+
+    # Only PUT requests are allowed - everything else will return 403 forbidden
+    limit_except PUT {
+       deny all;
+    }
+  }
+}
+```
+
+With such a configuration, you then just need to configure ACRA with https://mydomain.com/crash_report/acra-myapp as the `formUri`.
