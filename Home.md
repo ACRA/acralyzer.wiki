@@ -1,11 +1,10 @@
-
 Already aware of what is ACRA ?
 
 Alright then, here's what you might be looking for:
 * [How to install Acralyzer](wiki/setup)
 * [Acralyzer user manual](wiki/usermanual)
 
-Acralyzer is in early alpha state. Every enhancement idea is welcome. Pull requests are appreciated too.
+Every enhancement idea is welcome. Pull requests are appreciated too.
 
 ## What is Acralyzer
 
