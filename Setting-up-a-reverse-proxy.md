@@ -52,7 +52,7 @@ _Thanks to Andy from Stonekick_
 
 ```
 server {
-  server_name MYDOMAIN.COM
+  server_name MYDOMAIN.COM;
   listen *:80;
   [ any other nginx config here ]
 
@@ -61,7 +61,7 @@ server {
     proxy_pass http://MYACCOUNT.IRISCOUCH.COM;
 
     # This is the couchdb reporter user and password base64 encoded (reporter:mypassword in this case, you'll need to change it to match yours)
-    proxy_set_header Authorization "Basic YWNyYTpyM3AwcnRz"
+    proxy_set_header Authorization "Basic YWNyYTpyM3AwcnRz";
 
     # This rewrites the location header line in the response so it doesn't reveal http://myaccount.iriscouch.com
     proxy_redirect default;
