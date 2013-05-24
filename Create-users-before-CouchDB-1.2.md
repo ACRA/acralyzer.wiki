@@ -23,7 +23,7 @@ Next, we can create a user record. In your favorite text editor, create a JSON d
     "_id": "org.couchdb.user:[newusername]",
     "name": "[newusername]",
     "type": "user",
-    "roles": ["reporter"],
+    "roles": ["reporter", "reader"],
     "password_sha": "[hashed_password]",
     "salt": "[generated_salt]"
 }
