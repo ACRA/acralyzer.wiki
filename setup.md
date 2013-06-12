@@ -163,7 +163,7 @@ You can set who is allowed to read the content of one database in Futon:
 ## Configure your application to send reports to your acra-storage
 
 You need ACRA v4.5.x to send reports to Acralyzer.
-There is no official release for this version for the moment, but you can get the [4.5.0RC3 build from the Maven central repository](https://oss.sonatype.org/content/repositories/releases/ch/acra/acra/4.5.0RC3/).
+Get it here: https://oss.sonatype.org/content/groups/public/ch/acra/acra/4.5.0/acra-4.5.0.zip (also available in Maven Central repository.)
 
 In your Android Application class, update your ACRA configuration to look like the following:
 
