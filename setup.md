@@ -140,7 +140,7 @@ $ curl -X PUT -u [adminuser]:[adminpassword] http://[your.couchdb.host]:[port]/_
 Before CouchDB 1.2, user creation requires sending a salted hashed password.
 You can follow [this procedure](Create-users-before-CouchDB-1.2) to create your users.
 
-## Optional: create a 'reader' user
+### Optional: create a 'reader' user
 
 If you want to give access to Acralyzer to people who you don't want to give admin access to your couchdb, use the same
 method to create a second user which will receive the "reader" role.
@@ -148,7 +148,7 @@ method to create a second user which will receive the "reader" role.
 If your host is Cloudant, you can grant permissions to your users by following
 [these instructions](http://support.cloudant.com/customer/portal/articles/359311-users-authorization-on-cloudant).
 
-## NOT Optional: Secure access to your storage database
+### NOT Optional: Secure access to your storage database
 
 You can set who is allowed to read the content of one database in Futon:
 * From your Futon root, select your `acra-[yourApp]` database
@@ -159,6 +159,8 @@ You can set who is allowed to read the content of one database in Futon:
   The `acralyzer` database can (and should) stay readable to anyone. This will let you access to the app and login
   without having first to login in Futon. All your sensible data is stored in the acra-storage instance and is readable
   only to admins or users with the "reader" role.
+
+If your host is Cloudant, you can set the database to be readable to everyone from the Permissions tab of your dashboard.
 
 ## Configure your application to send reports to your acra-storage
 
