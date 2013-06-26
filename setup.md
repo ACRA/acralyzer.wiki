@@ -21,32 +21,6 @@ Futon is the CouchDB admin application. It is usually available at the URL http:
 
 Some hosting services such as Cloudant host Futon on a different URL. For Cloudant, you have to connect to the Cloudant dashboard and select a database. A `View in Futon` button is available.
 
-## Requirements
-
-* Git to fetch the projects repositories from Github.
-* cURL - Windows users can get it [here](http://curl.haxx.se/dlwiz/?type=bin&os=Win32&flav=-&ver=2000%2FXP )
-* A CouchApp deployment tool, for example:
-  * CouchApp: the original python command line tool. [Instructions are provided](http://couchapp.org/page/installing) to install it on Linux, Mac OS X, Windows (there is a [simple installer for Windows](https://github.com/downloads/couchapp/couchapp/couchapp-0.8.1-win.zip))
-  * [Erica](https://github.com/benoitc/erica): the new generation of CouchApp deployment. Available only on Linux for the moment.
-* A CouchDB instance:
-  * You can install one on your own server or your workstation for testing purposes. See http://couchdb.apache.org/#download.
-  * The easiest way is to subscribe to a dedicated CouchDB hosting like [IrisCouch](http://www.iriscouch.com) or [Cloudant](http://www.cloudant.com). Both provide free service for low usage. Cloudant offers a more secured user management but a less recent CouchDB version (fully compatible with Acralyzer though). Because of this security layer, we would recommend using Cloudant as a free hosting service.
-  * The [build-couchdb](https://github.com/iriscouch/build-couchdb) project also provides an easy way to build couchdb from its sources.
-
-## Get acra-storage and acralyzer projects from Github
-
-Create a directory on your filesystem where you want to store these 2 projects. In this directory, execute the commands:
-
-```shell
-$ git clone http://github.com/ACRA/acra-storage.git
-```
-
-```shell
-$ git clone http://github.com/ACRA/acralyzer.git
-```
-
-This creates two directories `acra-storage` and `acralyzer` with each project's contents.
-
 ## Turn off Admin Party
 
 This does not apply to Cloudant where Admin Party is not activated on fresh instances.
@@ -58,97 +32,66 @@ Party' mode off by creating an admin user.
 
 After this is done, only your admin users can create/delete database and update application design documents.
 
-## Deploy acra-storage
+## EASY WAY - replication of remote CouchApps
 
-Deploy the first couchapp using the following command lines:
+Acralyzer can now be installed in a few steps just by replicating 2 remote couchapps.
 
-```shell
-$ cd acra-storage
-$ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acra-[yourappname]
-```
+> If you prefer the old complicated way of installing Acralyzer from its sources, please refer to the [manual setup](manual-setup).
 
-Replace all `[parameters]` with the correct values for your situation, for example, let's imagine I work for the company ACME and we develop an Android application called GreatApp. We have subscribed to an IrisCouch hosting with a hostname `acme.iriscouch.com`. The couchapp push command would look like:
+In Futon, *once logged in as an admin*, select the `replicator` item in the right menu:
+[[img/replicator.png]]
 
-```shell
-$ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acra-greatapp
-```
+Fill the form with the following:
+* from: remote database: http://get.acralyzer.com/distrib-acra-storage
+* to: local database: acra-myapp
 
-## Configure and deploy acralyzer
+> You can use whatever name you want instead of 'myapp' but you MUST prefix it with `acra-`. This naming convention allows Acralyzer to discover
+  all acra-storage instances available on your couchdb.
 
-Edit the file `acralyzer/_attachments/script/config.js` and update the variable `acralyzerConfig.defaultApp` with the name of your app. With the previous example, you have to change:
+* Click on `Replicate` and accept the creation of the new database.
 
-```javascript
-    // Update this variable with the name of your app:
-    acralyzerConfig.defaultApp = "storage";
-```
+Once again for the `acralyzer` couchapp:
 
-into:
+* from: remote database: http://get.acralyzer.com/distrib-acralyzer
+* to: local database: acralyzer
+* Click on `Replicate` and accept the creation of the new database.
 
-```javascript
-    // Update this variable with the name of your app:
-    acralyzerConfig.defaultApp = "greatapp";
-```
-
-Deploy the second couchapp using the following command lines:
-
-```shell
-$ cd ../acralyzer
-$ couchapp push http://[login]:[password]@[your.couchdb.host]:[port]/acralyzer
-```
-
-Replace all the `[parameters]` with the values for your couchdb instance. With the same example as above, it looks like:
-```shell
-$ couchapp push http://kevingaudin:l33tP4ssw0rd@acme.iriscouch.com/acralyzer
-```
-
-As a result, a message should be displayed guiding you to the home page of your acralyzer instance.
-
-```shell
-2013-02-05 23:44:15 [INFO] Visit your CouchApp here:
-http://acme.iriscouch.com/acralyzer/_design/acralyzer/index.html
-```
-
-You can already visit this link and see an empty dashboard layout.
+You can now go to the Acralyzer user interface using the link http://acme.yourhost.com/acralyzer/_design/acralyzer/index.html.
 
 ## Create a 'reporter' user
 
-The acra-storage database is configured to let only identified users insert data (reports).
-You need to create such a new user in your couchdb database.
+### Cloudant - create and configure an API KEY
 
-### Cloudant hosting - using an API key
+If you're *not* using Cloudant hosting, use [Acralyzer to create your reporter user](#all-other-couchdb-versions).
 
-[Cloudant](http://www.cloudant.com) offers its own security management on top of CouchDB. It is a really interesting system because it overcomes the limitations of the actual CouchDB users/roles management in enabling a specific `_writer` role dissociated from the `_reader` role.
+Cloudant provides its own security layer over CouchDB with finer control on individual rights. Its main advantage being that it enables the creation of write-only users.
 
-From your Cloudant account dashboard, choose your `acra-storage` database instance and go to the `permissions` tab.
+In your Cloudant Dashboard, select your `acra-storage` instance and go to the permissions tab:
+[[img/cloudant-permissions.png]]
 
-Click the `Generate API key` button. This outputs a Key and a password. The Key is actually a generated username and you will use it with its password as your reporter user.
+Click the `Generate API key` button on the right to get your API key credentials. They simply are a pair of random generated login/password. Take note of these.
 
-To ensure that this specific user can only write (and not read) in your crash reports database, in the `Permissions` pane on the left check only the `Write` permission on the line corresponding to the generated API key.  
+On the left panel you should now see the login name of your API key in the 'Logged in users' permissions list. Just check the 'Write' permission.
 
-### CouchDB 1.2 and later (including IrisCouch hosting)
+You're done, you just have to [configure your application to send reports to your acra-storage](#configure-your-application-to-send-reports-to-your-acra-storage).
 
-Use `curl` to create a new user:
+### All other CouchDB versions
 
-```shell
-$ curl -X PUT -u [adminuser]:[adminpassword] http://[your.couchdb.host]:[port]/_users/org.couchdb.user:[newusername] -d '{"name":"[newusername]", "password":"[newuserpassword]", "roles":["reporter", "reader"], "type":"user"}' -H "Content-Type: application/json"
-```
+Let's suppose that you installed the Acralyzer couchapp in an `acralyzer` database on your host http://acme.yourhost.com.
 
-> Be aware that there is a security issue with this setup. As you might have noticed, we can't use the `reporter` role without the `reader` role with the current native CouchDB security management. This means that if your reporter user credentials were to be leaked (via decompilation) from your APK, a malicious hacker could have access to your full reports database. You can secure your data by [setting up a reverse proxy](Setting-up-a-reverse-proxy).
+The URL of your acralyser user interface is : http://acme.yourhost.com/acralyzer/_design/acralyzer/index.html.
 
-### Prior to CouchDB 1.2
+You can go to the Admin tab and create a reporter user using the following form:
+[[img/create-user.png]]
 
-Before CouchDB 1.2, user creation requires sending a salted hashed password.
-You can follow [this procedure](Create-users-before-CouchDB-1.2) to create your users.
+Once created, Acralyzer provides ACRA parameters to be configured in your application:
+[[img/create-user-result.png]]
 
-### Optional: create a 'reader' user
+You'll use these parameters when [configuring your application to send reports to your acra-storage](#configure-your-application-to-send-reports-to-your-acra-storage).
 
-If you want to give access to Acralyzer to people who you don't want to give admin access to your couchdb, use the same
-method to create a second user which will receive the "reader" role.
+But hold on a second, you need to...
 
-If your host is Cloudant, you can grant permissions to your users by following
-[these instructions](http://support.cloudant.com/customer/portal/articles/359311-users-authorization-on-cloudant).
-
-### NOT Optional: Secure access to your storage database
+### Secure access to your storage database
 
 You can set who is allowed to read the content of one database in Futon:
 * From your Futon root, select your `acra-[yourApp]` database
