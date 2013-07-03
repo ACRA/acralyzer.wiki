@@ -8,14 +8,22 @@ When you first connect to your Acralyzer instance, you get an empty dashboard:
 
 [[img/emptydashboard.png]]
 
-First thing to do is login, by clicking on the `login` button in the right end of the navigation bar.
+First thing to do is login, by clicking on the user menu in the right end of the navigation bar.
 
+[[img/login.png]]
 [[img/credentials.png]]
 
 Use your CouchDB admin login or a dedicated `reader` user if you created one. Once logged in, your username is
-displayed in the navigation bar with a button allowing to close your session.
+displayed in the navigation bar and provides access to a few user actions:
 
-[[img/loggedin.png]]
+[[img/usermenu.png]]
+
+* Enable notifications: authorize desktop notifications. This is useful if you
+  keep Acralyzer open in a background browser window or tab, then new reports will be notified with an alert on your dektop.
+  After selecting this menu, you browser will prompt for confirmation.
+* Change password: change your user password - might not be available on all hosting services for admin users.
+* Logout: disconnect your user.
+
 
 ## Dashboard
 
@@ -25,15 +33,20 @@ The dashboard is split in 3 parts:
 * timeline chart: you can chose the time unit (per year/month/day/hour/minute/second)
 * pie chart: see the distribution of reports depending on several reports attributes (android version, app version,
 api level, device)
-* 10 latest reports: you can click on the magnifier button to display the details of one report
+* latest bugs/reports: shows by default the 10 latest bugs, and a second tab displays the 10 latest reports
 
+> A *bug* is an aggregation of all *reports* having in common their application version code, exception and root exception.
+
+Clicking on the magnifier on a *bug* sends you to the details of the bug.
+
+Clicking on the magnifier on a *report* opens the details of this report in the same page (dahsboard).
 [[img/dashboard-reportdetails.png]]
 
-A direct link on the top right of the report summary allows you to book mark or share this specific report.
+A direct link on the top right of the report summary allows you to bookmark or share this specific report.
 
 ## RSS Stream
 
-You can get an RSS stream of your crashes by copying the link of the RSS icon [[img/rss.png]].
+You can get an RSS stream of your *reports* by copying the link of the RSS icon [[img/rss.png]].
 
 This RSS stream requires a login. You can use either your CouchDB credentials or those of a user you have defined as a
 user for this application database.
@@ -47,15 +60,52 @@ In the navigation bar, an indicator shows the state of background polling:
 Clicking on the polling indicator switches between its 2 possible states.
 
 
-## Reports Browser
+## Bugs browser
 
-The `Reports Browser` tab is dedicated to exploring your reports database. It displays a list of reports in descending
+A bug is a group of reports having in common:
+* application version code
+* reported exception
+* root exception
+
+The `Bugs` tab in the main navigation opens the Bugs browser, showing all known open bugs.
+[[img/bugsbrowser.png]]
+
+Bugs are sorted by number of reports, you can also sort by date of latest report or application version by clicking on
+the columns headers.
+
+Clicking on the down/up arrow reverses the order.
+
+The magnifier icon goes to the details of a bug, the bug icon allows to mark a bug as solved.
+By default, solved bugs are not shown. The button `Show solved bugs` allows to display solved bugs in the bugs list.
+
+[[img/bugs-showsolved.png]]
+
+## Bug details
+
+The bug details view is actually a special filter applied on the [Reports tab](#reports-browser). It shows all reports
+received for 1 specific bug, with an additional header dedicated to the bug description.
+
+[[img/bugdetails.png]]
+
+In this header, you can:
+* toggle the resolution status
+* edit a comment (you can use markdown syntax for styling)
+
+[[img/bug-commentedit.png]]
+
+When a comment is added on a bug, its magnifier in the bugs list is drawn with a dot in the lens. When hovering with the mouse, the comment is displayed.
+
+[[img/bugs-comment.png]]
+
+
+## Reports browser
+
+The `Reports` tab is dedicated to exploring your individual reports database. It displays a list of reports in descending
 chronological order:
 
 [[img/reportsbrowser.png]]
 
 The upper toolbar gives you some control:
-* number of reports per page
 * select a filter per android version or per app version
 * if a filter is selected, choose one possible value for this filter
 * a search box which can refine the results by displaying only the reports in this results set which contain some
@@ -83,3 +133,7 @@ All attributes are then listed:
 Attributes containing array of values are listed as a condensed view. You just have to click on a condensed view to
 display its whole content.
 
+## Getting all reports for one specific user
+
+Once on the report detail view, just click on the INSTALLATION_ID field in the report summary
+(the monster) to go the list of reports for this specific user (installation).
