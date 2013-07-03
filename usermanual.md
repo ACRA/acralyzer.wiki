@@ -11,6 +11,7 @@ When you first connect to your Acralyzer instance, you get an empty dashboard:
 First thing to do is login, by clicking on the user menu in the right end of the navigation bar.
 
 [[img/login.png]]
+
 [[img/credentials.png]]
 
 Use your CouchDB admin login or a dedicated `reader` user if you created one. Once logged in, your username is
@@ -46,7 +47,7 @@ A direct link on the top right of the report summary allows you to bookmark or s
 
 ## RSS Stream
 
-You can get an RSS stream of your *reports* by copying the link of the RSS icon [[img/rss.png]].
+You can get an RSS stream of your *reports* by copying the link of the RSS icon [[img/rss.png]] on the top right of the reports list.
 
 This RSS stream requires a login. You can use either your CouchDB credentials or those of a user you have defined as a
 user for this application database.
@@ -112,6 +113,10 @@ The upper toolbar gives you some control:
   specific text
 * the checkbox "All reports attributes" performs the text search filtering on the full content of the reports retrieved
   in the current page
+
+The monsters you can see in the first field of each report line represents the INSTALLATION_ID. It can be considered as an equivalent of you users.
+Each installation of your app is given a generated unique identifier, which is kept through the updates of your app.
+These monsters are generated with a different variation for each installation ID, allowing you to visually locate reports from the same user in a list.
 
 Below the list of reports, you have two buttons `Newer` and `Older` allowing you to browse the database for more
 reports.
