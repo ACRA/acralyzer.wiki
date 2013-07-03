@@ -142,3 +142,40 @@ display its whole content.
 
 Once on the report detail view, just click on the INSTALLATION_ID field in the report summary
 (the monster) to go the list of reports for this specific user (installation).
+
+## Admin
+
+The `Admin` tab gives access to some general purposes tools.
+
+### Reports
+
+[[img/admin-reports.png]]
+
+The `Reports` admin section provides 2 ways of purging reports from your database:
+* purge reports older than a given number of days
+* purge reports older than a given application version code
+
+> Be aware that purging thousands of reports can take several minutes. Just be patient.
+
+### Preferences
+
+[[img/admin-preferences.png]]
+
+The `Preferences` admin section allows for the moment only to select your default application reports storage.
+
+> You can create as many instances of the acra-storage as you have applications, as long as you keep the `acra-` prefix in the name.
+
+### Users
+
+[[img/admin-users.png]]
+
+The `Users` admin section enables you to create new reporter users for your reports databases.
+
+Fill in the login/password and submit the form. Once the user is created, you are given instructions to configure ACRA in your app.
+
+[[img/admin-usercreated.png]]
+
+If you're using [Cloudant](http://www.cloudant.com) as your hosting, Acralyzer detects it and gives some instructions to let you create
+your API Key on Cloudant's dashboard.
+
+[[img/admin-users-cloudant.png]]
