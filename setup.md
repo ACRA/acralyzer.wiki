@@ -141,7 +141,7 @@ public class [YourApplication] extends Application {
 >  * ANDROID_VERSION
 >  * PACKAGE_NAME
 >  * REPORT_ID
->  * PHONE_MODEL
+>  * BUILD
 >  * STACK_TRACE
 
 ## Handling more Android apps
