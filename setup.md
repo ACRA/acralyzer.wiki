@@ -135,6 +135,15 @@ public class [YourApplication] extends Application {
     ...
 ```
 
+> Please note that if you prefer using the `customReportContent` field to reduce the amount of data transmitted by ACRA, you must include the following fields:
+>  * APP_VERSION_CODE
+>  * APP_VERSION_NAME
+>  * ANDROID_VERSION
+>  * PACKAGE_NAME
+>  * REPORT_ID
+>  * PHONE_MODEL
+>  * STACK_TRACE
+
 ## Handling more Android apps
 
 You can create several `acra-[yourappname]` databases to handle reports from different apps.
