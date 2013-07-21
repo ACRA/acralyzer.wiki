@@ -135,7 +135,7 @@ public class [YourApplication] extends Application {
     ...
 ```
 
-> Please note that if you prefer using the `customReportContent` field to reduce the amount of data transmitted by ACRA, you must include the following fields:
+> Please note that if you prefer using the `customReportContent` field to reduce the amount of data transmitted by ACRA or add specific fields not included by default, you must include the following fields:
 >  * APP_VERSION_CODE
 >  * APP_VERSION_NAME
 >  * ANDROID_VERSION
