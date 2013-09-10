@@ -93,6 +93,8 @@ But hold on a second, you need to...
 
 ### Secure access to your storage database
 
+[Skip this if you're installing on Cloudant](#configure-your-application-to-send-reports-to-your-acra-storage).
+
 You can set who is allowed to read the content of one database in Futon:
 * From your Futon root, select your `acra-[yourApp]` database
 * Click on `Security`
