@@ -1,1 +1,0 @@
-CoreMoney Error log page
