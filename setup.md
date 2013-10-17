@@ -14,7 +14,7 @@ This allows you to deploy Acralyzer with simple command line instructions to a s
 
 CouchDB is all you need to have Acralyzer running. No server-side PHP/Java/Ruby/Python is involved.
 
-**NOTE: **If you want to use the replication method below, make sure you're running CouchDB 1.2.0 to prevent errors during replication.
+**NOTE**:  If you want to use the replication method below, make sure you're running at least CouchDB 1.2.0 to prevent errors during replication.
 
 ## CouchDB admin with Futon
 
@@ -35,7 +35,7 @@ After this is done, only your admin users can create/delete database and update 
 
 ## EASY WAY - replication of remote CouchApps
 
-**NOTE: **only works on CouchDB 1.2.0
+**NOTE**: only works with CouchDB >= 1.2.0
 
 Acralyzer can now be installed in a few steps just by replicating 2 remote couchapps.
 
