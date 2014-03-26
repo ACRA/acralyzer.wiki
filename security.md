@@ -6,6 +6,8 @@ After a fresh install, a CouchDB instance is in "Admin Party" mode. This means t
 
 So the first thing you need to do is define an admin account. This can be done easily through the Futon UI (usually http://your.couchdb.host:port/_utils except on Cloudant where you can access it through the Cloudant dashboard... but Cloudant is never in Admin Party mode.).
 
+> To exit Admin Party mode, define an admin account via Futon by clicking the "Fix This" link in the bottom right corner of the Futon webpage.
+
 Once you define an admin user, only admins can create/delete databases or "design documents" which represent the core application behaviors. Any other anonymous user can read/write/delete non-design documents.
 
 CouchApp developers can configure who can create/edit documents in a dedicated validation function, but read access can only be enforced at a whole database level, not per document.
