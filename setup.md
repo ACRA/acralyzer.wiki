@@ -35,8 +35,6 @@ After this is done, only your admin users can create/delete database and update 
 
 ## EASY WAY - replication of remote CouchApps
 
-** WARNING: THE SERVERS HOSTING THE REFERENCE DATABASES FOR THIS METHOD ARE CURRENTLY DOWN. WE ARE DOING OUR BEST TO SOLVE THIS ISSUE **
-
 **NOTE**: only works with CouchDB >= 1.2.0
 
 Acralyzer can now be installed in a few steps just by replicating 2 remote couchapps.
