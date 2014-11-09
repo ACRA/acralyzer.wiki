@@ -81,6 +81,8 @@ By default, solved bugs are not shown. The button `Show solved bugs` allows to d
 
 [[img/bugs-showsolved.png]]
 
+First column shows the number of reports per bug, second shows the time when the latest report was sent (and not when happened, as can be different), third column shows the version of the application the bug is contained and the last colum is finally showing the exception of the crash.
+
 ## Bug details
 
 The bug details view is actually a special filter applied on the [Reports tab](#reports-browser). It shows all reports
