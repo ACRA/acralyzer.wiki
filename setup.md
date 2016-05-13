@@ -29,7 +29,7 @@ This does not apply to Cloudant where Admin Party is not activated on fresh inst
 You can read [a more detailed description of the security model of CouchDB adapted to Acralyzer](security).
 
 Unless you don't care about your whole database being writable/destroyable by anyone, you should turn the 'Admin
-Party' mode off by creating an admin user.
+Party' mode off by creating an admin user. You can do this by clicking 'Fix it' button in bottom right corner at Futon.
 
 After this is done, only your admin users can create/delete database and update application design documents.
 
